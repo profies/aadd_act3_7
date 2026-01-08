@@ -1,0 +1,54 @@
+{
+  "origen": "Festival Internacional de Cine Clásico",
+  "fechaImportacion": "2025-10-15",
+  "peliculas": [
+    {
+      "titulo": "Senderos de gloria",
+      "anyo": 1957,
+      "pais": 71,
+      "idioma": "Inglés",
+      "color": true,
+      "observ": "Versión restaurada. Se añade nuevo personaje secundario.",
+      "director": {
+        "nombre": "Stanley Kubrick"
+      },
+      "reparto": [
+        {
+          "nombre": "Kirk Douglas",
+          "pais": 71,
+          "personaje": "Coronel Dax"
+        },
+        {
+          "nombre": "James Dean",
+          "pais": 71,
+          "personaje": "Teniente Roget"
+        }
+      ]
+    },
+    {
+      "titulo": "Rebel Without a Cause",
+      "anyo": 1955,
+      "pais": 71,
+      "idioma": "Inglés",
+      "color": true,
+      "observ": "Drama juvenil emblemático del cine americano de los años 50.",
+      "director": {
+        "nombre": "Nicholas Ray",
+        "fechaNacimiento": "1911-08-07",
+        "pais": 71
+      },
+      "reparto": [
+        {
+          "nombre": "James Dean",
+          "pais": 71,
+          "personaje": "Jim Stark"
+        },
+        {
+          "nombre": "Natalie Wood",
+          "pais": 71,
+          "personaje": "Judy"
+        }
+      ]
+    }
+  ]
+}

@@ -11,5 +11,9 @@ public interface IPeliculaDAO extends IOperacionesDAOEntidad<Pelicula, Integer> 
 
 	void borrarPeliculasReferenciasContinente(String codigoContinente) throws Exception;
 
-	Pelicula obtenerPeliculaPorTituloYAnyo(String titulo, Integer anyo);
+	Pelicula obtenerPeliculaPorTitulo(String titulo) throws Exception;
+	
+	void actualizarPelicula(Pelicula pelicula) throws Exception;
+	
+	void insertarPelicula(Pelicula pelicula) throws Exception;
 }

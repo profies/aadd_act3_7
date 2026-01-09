@@ -176,4 +176,16 @@ public class ActorDaoHibernate implements IActorDAO {
 		return actor;
 	}
 
+	@Override
+	public void actualizarActor(Actor actor) throws Exception {
+		Session sesion = GestorSesionesHibernate.getCurrentSession();
+		sesion.merge(actor);
+	}
+
+	@Override
+	public void insertarActor(Actor actor) throws Exception {
+		Session sesion = GestorSesionesHibernate.getCurrentSession();
+		sesion.persist(actor);
+	}
+
 }

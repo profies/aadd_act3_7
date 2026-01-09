@@ -186,18 +186,29 @@ public class PeliculaDaoHibernate implements IPeliculaDAO {
 	}
 
 	@Override
-	public Pelicula obtenerPeliculaPorTituloYAnyo(String titulo, Integer anyo) {
+	public Pelicula obtenerPeliculaPorTitulo(String titulo) {
 		Pelicula pelicula = null;
-		String sentenciaHQL = "SELECT p FROM Pelicula p WHERE p.titulo = :titulo AND p.anyo = :anyo";
+		String sentenciaHQL = "SELECT p FROM Pelicula p WHERE p.titulo = :titulo";
 		try (Session sesion = GestorSesionesHibernate.getSession();) {
 			SelectionQuery<Pelicula> sentenciaConsulta = sesion.createSelectionQuery(sentenciaHQL, Pelicula.class);
 			sentenciaConsulta.setParameter("titulo", titulo);
-			sentenciaConsulta.setParameter("anyo", anyo);
 			pelicula = sentenciaConsulta.getSingleResultOrNull();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 		return pelicula;
+	}
+
+	@Override
+	public void actualizarPelicula(Pelicula pelicula) throws Exception {
+		Session sesion = GestorSesionesHibernate.getCurrentSession();
+		sesion.merge(pelicula);			
+	}
+
+	@Override
+	public void insertarPelicula(Pelicula pelicula) throws Exception {
+		Session sesion = GestorSesionesHibernate.getCurrentSession();
+		sesion.persist(pelicula);			
 	}
 
 }

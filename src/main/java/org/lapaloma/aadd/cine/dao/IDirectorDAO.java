@@ -10,4 +10,8 @@ public interface IDirectorDAO extends IOperacionesDAOEntidad<Director, Integer> 
 	void borrarDirectoresReferenciasContinente(String codigoContinente) throws Exception;
 
 	Director obtenerDirectorPorNombre(String nombre);
+	
+	void actualizarDirector(Director director) throws Exception;
+	
+	void insertarDirector(Director director) throws Exception;
 }

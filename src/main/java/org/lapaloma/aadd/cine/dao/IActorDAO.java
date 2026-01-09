@@ -10,4 +10,9 @@ public interface IActorDAO extends IOperacionesDAOEntidad<Actor, Integer> {
 	void borrarActoresReferenciasContinente(String codigoContinente) throws Exception;
 
 	Actor obtenerActorPorNombre(String nombre);
+	
+	void actualizarActor(Actor actor) throws Exception;
+	
+	void insertarActor(Actor actor) throws Exception;
+	
 }

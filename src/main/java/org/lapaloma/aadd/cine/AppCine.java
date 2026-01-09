@@ -9,7 +9,7 @@ import org.lapaloma.aadd.cine.dao.hbnt.ContinenteDaoHibernate;
 import org.lapaloma.aadd.cine.dao.hbnt.DirectorDaoHibernate;
 import org.lapaloma.aadd.cine.dao.hbnt.PaisDaoHibernate;
 import org.lapaloma.aadd.cine.dao.hbnt.PeliculaDaoHibernate;
-import org.lapaloma.aadd.cine.gestores.GestorFicheroConfiguracion;
+import org.lapaloma.aadd.cine.procesos.ProcesadorPeliculasJSON;
 import org.lapaloma.aadd.cine.servicio.ActorService;
 import org.lapaloma.aadd.cine.servicio.ContinenteService;
 import org.lapaloma.aadd.cine.servicio.DirectorService;
@@ -40,8 +40,20 @@ public class AppCine {
 	}
 
 	private void procesarFicheroJSON() {
-		org.lapaloma.aadd.cine.procesos.ProcesadorPeliculasJSON procesador = new org.lapaloma.aadd.cine.procesos.ProcesadorPeliculasJSON();
-		procesador.procesar();
+		ProcesadorPeliculasJSON procesador = new ProcesadorPeliculasJSON();
+		procesador.procesarFicheroInformacionFestival();
+		
+		/*
+		probarOperacionesContinente();
+		
+		probarOperacionesPais();
+		
+		probarOperacionesDirector();
+		
+		probarOperacionesPelicula();
+		
+		probarOperacionesActor();
+		*/
 	}
 
 	private void probarOperacionesContinente() {

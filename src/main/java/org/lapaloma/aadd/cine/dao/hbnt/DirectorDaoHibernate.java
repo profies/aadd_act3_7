@@ -175,4 +175,16 @@ public class DirectorDaoHibernate implements IDirectorDAO {
 		return director;
 	}
 
+	@Override
+	public void actualizarDirector(Director director) throws Exception {
+		Session sesion = GestorSesionesHibernate.getCurrentSession();
+		sesion.merge(director);		
+	}
+
+	@Override
+	public void insertarDirector(Director director) throws Exception {
+		Session sesion = GestorSesionesHibernate.getCurrentSession();
+		sesion.persist(director);		
+	}
+
 }

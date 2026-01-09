@@ -13,4 +13,8 @@ public interface IRepartoDAO extends IOperacionesDAOEntidad<Reparto, RepartoId> 
 	void borrarRepartoReferenciasPais(Integer idPais) throws Exception;
 
 	void borrarRepartoReferenciasContinente(String codigoContinente) throws Exception;
+	
+	void insertarReparto(Reparto reparto) throws Exception;
+	
+	void actualizarReparto(Reparto reparto) throws Exception;
 }

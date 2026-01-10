@@ -56,7 +56,7 @@ public class ProcesadorPeliculasJSON {
 		Transaction transaccion = null;
 		// Usamos getCurrentSession para que todos los DAO usen la misma sesión y
 		// transacción
-		try (Session sesion = GestorSesionesHibernate.getSession()) {
+		try (Session sesion = GestorSesionesHibernate.getCurrentSession()) {
 			// Iniciar transacción
 			transaccion = sesion.beginTransaction();
 
@@ -76,20 +76,24 @@ public class ProcesadorPeliculasJSON {
 
 			String idioma = nodoPelicula.get("idioma").asString();
 			boolean color = nodoPelicula.get("color").asBoolean();
+			int anyo = nodoPelicula.get("anyo").asInt();
+			
 
 			// Si la película no existe se crea nueva, si no se actualiza
 			if (pelicula == null) {
 				pelicula = new Pelicula();
 				pelicula.setTitulo(titulo);
+				pelicula.setAnyo(anyo);
 				pelicula.setPaisLocalizacion(paisLocalizacion);
 				pelicula.setDirector(director);
 				pelicula.setIdioma(idioma);
 				pelicula.setColor(color);
-				pelicula.setObservacion(observacionJSON);
+				pelicula.setObservacion(observacionJSON.substring(0, 50)); // Limitar a 50 caracteres (de la BBDD)
 
 				peliculaDAO.insertarPelicula(pelicula);
 			} else {
 				pelicula.setTitulo(titulo);
+				pelicula.setAnyo(anyo);
 				pelicula.setPaisLocalizacion(paisLocalizacion);
 				pelicula.setDirector(director);
 				pelicula.setIdioma(idioma);
@@ -112,7 +116,7 @@ public class ProcesadorPeliculasJSON {
 			// Confirmar transacción
 			transaccion.commit();
 			
-			System.out.println("Procesada con éxito la película: " + titulo);
+			System.out.println("Se ha procesado con éxito la película: " + titulo);
 		} catch (Exception e) {
 			if (transaccion != null && transaccion.isActive()) {
 				transaccion.rollback();

@@ -165,21 +165,21 @@ public class ActorDaoHibernate implements IActorDAO {
 	@Override
 	public Actor obtenerActorPorNombre(String nombre) {
 		Actor actor = null;
+
 		String sentenciaHQL = "SELECT a FROM Actor a WHERE a.nombre = :nombre";
-		try (Session sesion = GestorSesionesHibernate.getSession();) {
-			SelectionQuery<Actor> sentenciaConsulta = sesion.createSelectionQuery(sentenciaHQL, Actor.class);
-			sentenciaConsulta.setParameter("nombre", nombre);
-			actor = sentenciaConsulta.getSingleResultOrNull();
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+		Session sesion = GestorSesionesHibernate.getCurrentSession();
+		SelectionQuery<Actor> sentenciaConsulta = sesion.createSelectionQuery(sentenciaHQL, Actor.class);
+		sentenciaConsulta.setParameter("nombre", nombre);
+		actor = sentenciaConsulta.getSingleResultOrNull();
+
 		return actor;
 	}
 
 	@Override
 	public void actualizarActor(Actor actor) throws Exception {
 		Session sesion = GestorSesionesHibernate.getCurrentSession();
-		sesion.merge(actor);
+		if (!sesion.contains(actor))
+			sesion.merge(actor);
 	}
 
 	@Override

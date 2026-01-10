@@ -17,7 +17,7 @@
         <property name="show_sql">false</property>
         <property name="format_sql">flase</property>
  
- 		<!-- Propuedad para gestionar el contexto de la sesión actual de Hibernate -->
+ 		<!-- Propiedad para gestionar el contexto de la sesión actual de Hibernate -->
         <property name="hibernate.current_session_context_class">thread</property>
  
         <mapping class="org.lapaloma.aadd.cine.vo.Continente"></mapping>

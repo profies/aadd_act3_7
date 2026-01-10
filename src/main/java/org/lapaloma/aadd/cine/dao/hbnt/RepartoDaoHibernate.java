@@ -191,7 +191,8 @@ public class RepartoDaoHibernate implements IRepartoDAO {
 	@Override
 	public void actualizarReparto(Reparto reparto) throws Exception {
 		Session sesion = GestorSesionesHibernate.getCurrentSession();
-		sesion.merge(reparto);				
+		if (!sesion.contains(reparto))
+			sesion.merge(reparto);				
 	}
 
 }

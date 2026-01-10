@@ -165,26 +165,27 @@ public class DirectorDaoHibernate implements IDirectorDAO {
 	public Director obtenerDirectorPorNombre(String nombre) {
 		Director director = null;
 		String sentenciaHQL = "SELECT d FROM Director d WHERE d.nombre = :nombre";
-		try (Session sesion = GestorSesionesHibernate.getSession();) {
-			SelectionQuery<Director> sentenciaConsulta = sesion.createSelectionQuery(sentenciaHQL, Director.class);
-			sentenciaConsulta.setParameter("nombre", nombre);
-			director = sentenciaConsulta.getSingleResultOrNull();
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+
+		Session sesion = GestorSesionesHibernate.getCurrentSession();
+		SelectionQuery<Director> sentenciaConsulta = sesion.createSelectionQuery(sentenciaHQL, Director.class);
+		sentenciaConsulta.setParameter("nombre", nombre);
+		director = sentenciaConsulta.getSingleResultOrNull();
+		
 		return director;
 	}
 
 	@Override
 	public void actualizarDirector(Director director) throws Exception {
 		Session sesion = GestorSesionesHibernate.getCurrentSession();
-		sesion.merge(director);		
+		if (!sesion.contains(director))
+			sesion.merge(director);
+
 	}
 
 	@Override
 	public void insertarDirector(Director director) throws Exception {
 		Session sesion = GestorSesionesHibernate.getCurrentSession();
-		sesion.persist(director);		
+		sesion.persist(director);
 	}
 
 }
